@@ -33,7 +33,7 @@ function boardFrame(){
  <div id="table" class="stack">
  <div class="sides" id="top"></div>
  <div class="board" id="board">
- <img class="surface" src="art/board.svg" alt="Ludo board" style="transform:rotate(${-(g.seats[0]+1)*90}deg)">${base}<div id="pieces"></div></div>
+ <img class="surface" src="art/board.png" alt="Ludo board" style="transform:rotate(${-(g.seats[0]+1)*90}deg)">${base}<div id="pieces"></div></div>
  <div class="sides bottom" id="bottom"></div>
  <div id="notice"></div></div>
  <div class="foot"><div></div><h3 class="gold" id="hint"></h3><div></div></div>`;
@@ -99,7 +99,7 @@ function startRoll(){
  const animate=time=>{
   if(epoch!==tag||stage!=='roll'||settled)return;
   const current=Math.max(0,Math.floor((time-rollingAt)/68))%8;
-  if(current!==index){die.firstChild.src='art/r'+current+'.svg';index=current}
+  if(current!==index){die.firstChild.src='art/r'+current+'.png';index=current}
   requestAnimationFrame(animate);
  };
  requestAnimationFrame(animate);
@@ -159,7 +159,7 @@ document.addEventListener('click',e=>{
  if(e.detail===0&&pad)playInput(+pad.dataset.player)
 });
 function flare(x,y){
- const f=document.createElement('img');f.src='art/spark.svg';f.className='flare';f.style.left=x+'%';f.style.top=y+'%';$('board').appendChild(f);setTimeout(()=>f.remove(),550)
+ const f=document.createElement('img');f.src='art/spark.png';f.className='flare';f.style.left=x+'%';f.style.top=y+'%';$('board').appendChild(f);setTimeout(()=>f.remove(),550)
 }
 async function hop(a,x,y,ms,arc){
  const start=[parseFloat(a.style.left),parseFloat(a.style.top)];

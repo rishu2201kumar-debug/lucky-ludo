@@ -1,0 +1,29 @@
+{
+  "games": 10000,
+  "won": 10000,
+  "byColor": [
+    2500,
+    2500,
+    2500,
+    2500
+  ],
+  "byMode": {
+    "Classic": 6000,
+    "Quick": 2000,
+    "Team": 2000
+  },
+  "late": 1667,
+  "rolls": 2903707,
+  "highestAssisted": 206,
+  "three": 0,
+  "four": 0,
+  "enemyCapturesOfLucky": 35152,
+  "fairCounts": [
+    9769,
+    10163,
+    9973,
+    10045,
+    10001,
+    10049
+  ]
+}

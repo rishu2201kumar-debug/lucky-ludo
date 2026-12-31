@@ -4,38 +4,60 @@ const names=['Red','Green','Yellow','Blue'], colors=['#eb1e27','#00a449','#ffe31
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const pic=(id,cl='')=>`<img draggable="false" alt="" src="art/${id}.svg" class="${cl}">`;
+const pic=(id,cl='')=>`<img draggable="false" alt="" src="art/${id}.png" class="${cl}">`;
 const btn=(id,text,cl='',label='')=>`<button type="button" class="${cl}" data-act="${id}" aria-label="${label||id}">${text}</button>`;
 const icon=(id,file,label=id)=>btn(id,pic(file),'icon',label);
 const action=(id,text,cl='')=>btn(id,text,'action '+cl,text);
-const opts=read('options',{effects:.8,limit:true,style:'pin',avatars:['p3','p2','p4','p1'],names:['Player 1','Player 2','Player 3','Player 4'],counts:[0,0,0,0],matches:0});
-let screen='',g=null,modal='',config=null,editing=0,ctx;
-function noise(name,level=1){
- if(!opts.effects||document.hidden||!window.AudioContext)return;
- ctx=ctx||new AudioContext();
- if(ctx.state==='suspended')ctx.resume();
- const tone=ctx.createOscillator(),v=ctx.createGain(),now=ctx.currentTime;
- tone.frequency.value=({roll:210,step:540,start:700,goal:940,kill:140,safe:735,cheer:1030}[name]||390);
- tone.frequency.exponentialRampToValueAtTime(tone.frequency.value*.65,now+.1);
- v.gain.value=.08*opts.effects*level;v.gain.exponentialRampToValueAtTime(.0001,now+.13);
- tone.connect(v);v.connect(ctx.destination);tone.start(now);tone.stop(now+.14);
+const opts=read('options',{effects:.8,music:.18,limit:true,style:'pin',avatars:['p3','p2','p4','p1'],names:['Player 1','Player 2','Player 3','Player 4'],counts:[0,0,0,0],matches:0});
+const track=new Audio('art/music.wav');track.loop=true;
+let screen='',pressed=false,g=null,modal='',config=null,editing=0;
+const soundBank={};
+for(const name of ['step','click','roll','roll2','start','safe','goal','kill','cheer','turn']){
+ soundBank[name]=[new Audio('art/'+name+'.wav')];soundBank[name][0].preload='auto';
 }
+function noise(name,level=1){
+ if(!opts.effects||document.hidden)return;
+ const pool=soundBank[name];let a=pool.find(s=>s.paused||s.ended);
+ if(!a&&pool.length<4){a=pool[0].cloneNode();pool.push(a)}
+ if(a){a.volume=opts.effects*level;a.currentTime=0;a.play().catch(()=>{})}
+}
+function music(){
+ track.volume=opts.music;
+ if(pressed&&opts.music&&!document.hidden&&screen!=='match')track.play().catch(()=>{});else track.pause();
+}
+document.addEventListener('pointerdown',()=>{if(!pressed){pressed=true;music()}},true);
+document.addEventListener('visibilitychange',()=>{music();if(document.hidden)for(let bank of Object.values(soundBank))for(let a of bank)a.pause()});
 const profile=(i)=>btn('av'+i,pic(opts.avatars[i]),'portrait','Choose avatar '+(i+1));
 function setScreen(s,markup){
- screen=s;document.body.className=s;root.innerHTML=markup;
+ screen=s;document.body.className=s;root.innerHTML=markup;music();
 }
 function home(){
  stopTimers();g=null;closeBox();
  const resume=read('match',null);
  const card=(id,title,symbol)=>btn(id,pic('menu_big','plate')+symbol+'<strong>'+title+'</strong>','ludoTile '+id,title.replace('<br>',' '));
- setScreen('home',`<div class="bar">${profile(0)}${icon('settings','settings')}</div>
- <section class="stack openMenu"><div class="row">${[0,1,2,3].map(c=>pic('pin'+c)).join('')}</div>
- <h1>Lucky Ludo</h1><p>2–4 players · Offline</p>
- ${resume?action('resume','Resume','green'):''}
- ${action('local','Pass & Play')}${action('cpu','Computer')}${action('quick','Quick match')}
- <div class="row">${btn('rules','Rules','pill')}${btn('stats','Results','pill')}</div>
- <p class="help">Five taps on your die activate a winning advantage. Use this house rule by agreement.</p></section>`)
+ setScreen('home',`<div class="bar profileline">
+ ${profile(0)}
+ ${btn('stats',pic('coins')+'<span>'+ (500+opts.matches*50)+'</span>'+pic('diamond')+'<span>'+opts.matches+'</span>','money','Results')}
+ ${icon('settings','settings')}</div>
+ <section class="homeStage">
+ ${pic('title','homeTitle')}
+ <div class="row primary">
+ ${card('online','PLAY<br>ONLINE',pic('menu_phones','ph')+pic('earth','earth'))}
+ ${card('friends','PLAY WITH<br>FRIENDS',pic('menu_phones','ph')+pic('menu_heart','ha')+pic('menu_love','hb'))}
+ </div>
+ <div class="row secondary">
+ ${card('cpu','COMPUTER',pic('menu_vs','vs'))}
+ ${card('local','PASS N PLAY',pic('menu_people','localmode'))}</div>
+ <div class="row tools">
+ ${icon('stats','settingsleaderboard','Results')}
+ ${btn('tokens',pic('menu_theme')+'<b>PLAY WITH THEMES</b>','themes','Token style')}
+ ${icon('quick','menu_quick','Quick play')}
+ </div></section>
+ <div class="foot">${icon('audio',opts.effects?'unmute':'mute','Sound')}
+ ${resume?action('resume','Resume','green'):btn('rules',pic('menu_inventory')+'<b>How to Play</b>','helpGame','Rules')}
+ ${icon('musicHome',opts.music?'song':'quiet','Music')}</div>`)
 }
+
 function setup(mode='Classic',cpu=false){
  closeBox();
  config={n:mode==='Team'?4:2,mode,order:mode==='Team'?[0,1,2,3]:[0,2,1,3],cpu:[false,cpu,cpu,cpu],kind:cpu?'Computer':'Pass N Play'};
@@ -98,7 +120,7 @@ function popup(id,html,noClose=false){
 function closeBox(){modal='';overlay.hidden=true;overlay.innerHTML=''}
 function settings(){
  popup('settings',`<h2>Settings</h2>
- ${['effects'].map((k,i)=>`<div class="spread">${icon(k,opts[k]?'unmute':'mute')}
+ ${['effects','music'].map((k,i)=>`<div class="spread">${icon(k,opts[k]?(i?'song':'unmute'):(i?'quiet':'mute'))}
  <label for="${k}">${i?'Music':'Sound'}</label><input id="${k}" data-level="${k}" type="range" min="0" max="100" value="${opts[k]*100}"></div>`).join('')}
  ${screen==='match'?'':`<div class="spread"><span>Three sixes penalty</span>${btn('limit',opts.limit?'On':'Off','pill sel')}</div>`}
  ${action('rules','Rules')}
@@ -123,7 +145,7 @@ function gameRules(){
 document.addEventListener('input',e=>{
  const d=e.target.dataset;
  if(d.name!=null){opts.names[d.name]=e.target.value;save('options',opts)}
- if(d.level){opts[d.level]=e.target.value/100;save('options',opts)}
+ if(d.level){opts[d.level]=e.target.value/100;music();save('options',opts)}
 });
 function back(){
  if(modal==='winner')return home();
@@ -140,6 +162,8 @@ document.addEventListener('click',e=>{
  if(k==='settings')return settings();
  if(k==='rules')return gameRules();
  if(k==='tokens')return tokens();
+ if(k==='online')return popup('offline','<h2>Offline</h2><p>Play on this device with friends or a computer opponent.</p>'+action('local','Pass N Play')+action('cpu','Computer'));
+ if(k==='musicHome'){opts.music=opts.music?0:.18;save('options',opts);return home()}
  if(k==='local'||k==='friends'||k==='cpu'||k==='quick')return setup(k==='quick'?'Quick':'Classic',k==='cpu');
  if(k==='play'){
   if(read('match',null))return popup('new','<h2>New game?</h2><p>This will replace your saved match.</p>'+action('replace','Play')+action('close','Cancel'));
@@ -148,13 +172,13 @@ document.addEventListener('click',e=>{
  if(k==='replace')return fresh();
  if(k==='resume')return begin(read('match',null),false);
  if(k==='again')return begin(R.create({mode:g.mode,seats:g.seats,bot:g.bot,players:g.players,avatars:g.avatars,style:g.style,limit:g.limit}),true);
- if(k==='stats')return popup('stats',`<h2>Results</h2><p>${opts.matches} completed matches</p>${names.map((n,j)=>`<div class="spread">${pic('pin'+j,'icon')}${n}<b>${opts.counts[j]} wins</b></div>`).join('')}${action('close','OK')}`);
+ if(k==='stats')return popup('stats',`<h2>Results</h2><p>${opts.matches} completed matches</p><div class="help">Local rewards · 50 coins and 1 diamond per game</div>${names.map((n,j)=>`<div class="spread">${pic('pin'+j,'icon')}${n}<b>${opts.counts[j]} wins</b></div>`).join('')}${action('close','OK')}`);
  if(k.startsWith('av'))return showAvatars(i);
  if(k.startsWith('face')){opts.avatars[editing]=k.slice(4);save('options',opts);closeBox();return screen==='home'?home():setupView()}
- if(['limit','effects'].includes(k)){
+ if(['limit','effects','music','audio'].includes(k)){
   if(k==='limit')opts.limit=!opts.limit;
-  else opts.effects=opts.effects?0:.8;
-  save('options',opts);return settings()
+  else {let prop=k==='audio'?'effects':k;opts[prop]=opts[prop]?0:prop==='effects'?.8:.18}
+  save('options',opts);music();return k==='audio'?home():settings()
  }
  if(k==='pin'||k==='disc'){opts.style=k;save('options',opts);closeBox();return screen==='home'?home():setupView()}
  if(k.startsWith('mode')){config.mode=['Classic','Quick','Team'][i];if(i===2){config.n=4;if(!config.custom)config.order=[0,1,2,3]}}

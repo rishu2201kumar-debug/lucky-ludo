@@ -2,21 +2,17 @@
 
 <img src="docs/ludo-king-reference.png" width="355" alt="Ludo King reference artwork with the crown, board, dice and four tokens">
 
-<sub>Visual inspiration · Ludo King artwork belongs to its respective owners and is excluded from the MIT license.</sub>
-
-# Lucky Ludo
+# Lucky Ludo · Ludo Offline 1.1
 
 **One screen · 2–4 players · No internet required**
 
 Play a quick round against the computer or pass the phone around for a four-player match.
 
-[**Download Android APK**](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-1.1.apk) · [**Download browser version**](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-Web.zip) · [Release notes](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest)
+[**Download Android APK**](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Ludo-Offline.apk) · [**Download browser version**](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-Web.zip) · [Release notes](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest)
 
-### Ludo King–style gallery
+### Inside the game
 
-<img src="docs/reference-home.png" alt="Private build home screen with the Ludo King artwork" width="23%"> <img src="docs/reference-modes.png" alt="Classic, Team and Quick game modes" width="23%"> <img src="docs/reference-players.png" alt="Four players choosing colors and names" width="23%"> <img src="docs/reference-board.png" alt="Four-player Ludo board with an arrow pointing to the active die" width="23%">
-
-<sub>These screens show a private build using Ludo King artwork. The public downloads use [Lucky Ludo’s own graphics](docs/board.png).</sub>
+<img src="docs/home.png" alt="Home screen with Pass N Play and Computer modes" width="23%"> <img src="docs/modes.png" alt="Classic, Team and Quick game modes" width="23%"> <img src="docs/players.png" alt="Four players choosing colors and names" width="23%"> <img src="docs/board.png" alt="Four-player Ludo board with an arrow pointing to the active die" width="23%">
 
 </div>
 
@@ -27,16 +23,20 @@ Play a quick round against the computer or pass the phone around for a four-play
 
 | Device | What to do |
 | --- | --- |
-| Android 8 or newer | [Download the APK](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-1.1.apk), open it and choose **Install**. Launch **Lucky Ludo**. |
+| Android 8 or newer | [Download the APK](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Ludo-Offline.apk), open it and choose **Install**. Launch **Ludo Offline**. |
 | Windows, macOS or Linux | [Download the browser ZIP](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-Web.zip), extract it, and open **index.html** in Chrome or Edge. Keep the other files alongside it. |
 
 No account, server or second phone is needed. The Android app requests no network permission.
 
+**Already installed the earlier GitHub build?** The corrected APK uses `local.table.ludo`. It installs alongside `org.luckyludo.offline` and has separate saves. Open **Ludo Offline** to play the version shown above.
+
+[Verify the downloads](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/SHA256SUMS.txt) · [Build from source](docs/DEVELOPMENT.md)
+
 ### Your first match
 
-1. Choose **Pass & Play** for friends sharing one device or **Computer** to play against bots.
+1. Choose **Pass N Play** for friends sharing one device or **Computer** to play against bots.
 2. Select a mode and a token style. Pins and discs follow the same rules. Tap **Next**.
-3. Choose the player count. Tap a token to change color, a name to edit it, or the **AI** button to switch an opponent between human and computer.
+3. Choose the player count. Tap a token to change color, a name to edit it, or the robot button to switch an opponent between human and computer.
 4. Tap **Play**. The yellow arrow points to the active die. Roll once and choose a highlighted token. If every legal move starts from the same square, the game moves a token automatically.
 
 | Mode | Players | How to win |
@@ -63,7 +63,7 @@ The engine favors useful moves and excludes opposing winning rolls. Opponents ca
 
 ## Common questions
 
-**Can I play online?** All players share one screen. Computer players take their turns automatically.
+**Can I play online?** The **Play Online** button offers local alternatives. All players share one screen. Computer players take their turns automatically.
 
 **Why can’t I move?** You may need a six to leave base or an exact roll to finish. If no move is legal, the turn passes automatically.
 

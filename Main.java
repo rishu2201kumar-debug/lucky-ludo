@@ -1,4 +1,4 @@
-package org.luckyludo.offline;
+package local.table.ludo;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -40,7 +40,7 @@ public class Main extends Activity {
                     String type=MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
                     if(ext.equals("js"))type="application/javascript";
                     if(ext.equals("css"))type="text/css";
-                    if(ext.equals("svg"))type="image/svg+xml";
+                    if(ext.equals("wav"))type="audio/wav";
                     if(ext.equals("ttf"))type="font/ttf";
                     if(ext.equals("html"))type="text/html";
                     try{return new WebResourceResponse(type,type!=null&&type.startsWith("text/")?"utf-8":null,getAssets().open(file));}

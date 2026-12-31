@@ -3,7 +3,7 @@
 .choose .bar{inset:auto 3rem 3rem;align-items:center}
 .choose .chooseWord{position:absolute;top:3rem;width:34rem;left:33rem}
 .chooseFlow{width:100%;display:flex;flex-direction:column;align-items:center;gap:3.2rem;animation:appear .18s ease-out;transform:translateY(5rem)}
-.chooseBand{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;background:url(art/selectgamebg.svg) center /100% 100% no-repeat;padding:5.3rem 0 5.4rem;gap:1.1rem}
+.chooseBand{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;background:url(art/selectgamebg.png) center /100% 100% no-repeat;padding:5.3rem 0 5.4rem;gap:1.1rem}
 .chooseBand .chooseTitle{width:44rem;margin:0 auto 1.7rem}
 .chooseBand .chooseHelp{position:absolute;top:3.8rem;right:6rem;width:9rem;height:9rem;font-size:5rem}
 .chooseMode{width:72rem;display:block}
@@ -16,7 +16,7 @@
 .choosePlayers{padding:6rem 0 7rem;gap:2rem}
 .choosePlayers .chooseTitle{width:55rem}
 .chooseNumbers{gap:6rem;margin-top:-.8rem}
-.chooseCount{width:20rem;height:16rem;position:relative;background:url(art/choose_npbtnbg.svg) center /100% 100% no-repeat;display:grid;place-items:center}
+.chooseCount{width:20rem;height:16rem;position:relative;background:url(art/choose_npbtnbg.png) center /100% 100% no-repeat;display:grid;place-items:center}
 .chooseCount img{width:11rem}
 .chooseCount .choiceCheck{width:8.5rem;position:absolute;bottom:-1rem;right:-1rem}
 .chooseNames{width:72rem;margin:3rem auto 1.5rem}
@@ -25,6 +25,6 @@
 .choosePin img,.chooseRobot img{width:100%;height:100%}
 .chooseRobot:not(.enabled){filter:grayscale(1);opacity:.65}
 .chooseSeat .portrait{width:10rem;height:10rem;border-radius:1rem;border-width:.4rem}
-.chooseSeat input{width:47rem;height:10.7rem;background:url(art/choose_usernamebg.svg) center/100% 100% no-repeat;color:#1e1a22;padding:0 3rem;font:4.5rem system-ui,sans-serif;text-align:center;user-select:text;-webkit-user-select:text;cursor:text}
+.chooseSeat input{width:47rem;height:10.7rem;background:url(art/choose_usernamebg.png) center/100% 100% no-repeat;color:#1e1a22;padding:0 3rem;font:4.5rem Name,sans-serif;text-align:center;user-select:text;-webkit-user-select:text;cursor:text}
 .chooseSeat input:disabled{opacity:.78;-webkit-text-fill-color:#244173}
 @media (min-aspect-ratio:3/5){.chooseFlow{gap:1.6rem}.choose .bar{bottom:1rem}.chooseMode{width:68rem}.choose .chooseWord{top:2rem;width:32rem;left:34rem}}

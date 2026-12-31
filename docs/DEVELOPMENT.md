@@ -17,7 +17,7 @@ Open [the local game](http://127.0.0.1:8000/assets/). Press Ctrl+C in the termin
 | [rules.js](../assets/rules.js) | Legal moves, captures, dice selection, turns and victory checks |
 | [play.js](../assets/play.js) | Board positions, input, movement and computer turns |
 | [ui.js](../assets/ui.js) | Menus, sound effects, profiles and saves |
-| [generate_art.py](../generate_art.py) | Regenerates the included SVG artwork with Python 3.10 or newer |
+| [assets/art](../assets/art) | Images, sounds and fonts bundled with the APK |
 | [Main.java](../Main.java) | Android WebView host and local asset handling |
 
 ## Android build on Windows
@@ -28,7 +28,7 @@ Install JDK 17, Android SDK Platform 35 and Android SDK Build Tools 35.0.0. Set 
 ./build.ps1
 ```
 
-The output is `build/Ludo-Offline.apk`. The application ID is `org.luckyludo.offline`. A first build creates a signing key and password in a private sibling folder. Keep both private and back them up. Android requires the original signing key to install updates over an existing app. A local build uses a different key from the published release.
+The output is `build/Ludo-Offline.apk`. The application ID is `local.table.ludo`. A first build creates a signing key and password in a private sibling folder. Keep both private and back them up. Android requires the original signing key to install updates over an existing app. A local build uses a different key from the published release.
 
 For the optional Windows launcher, run `./build-windows.ps1` on Windows with .NET Framework installed. Keep the executable beside the assets directory. It opens the game with Edge or Chrome.
 

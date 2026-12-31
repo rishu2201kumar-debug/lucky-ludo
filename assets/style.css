@@ -1,12 +1,12 @@
-
+@font-face{font-family:King;src:url(art/title.ttf)}@font-face{font-family:Name;src:url(art/normal.ttf)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-html{font-size:min(1vw,.606vh);background:#031327}body{margin:0;background:#082858 ;height:100vh;color:white;font:4rem system-ui,sans-serif;text-align:center;overflow:hidden}
-body.match{background-image:radial-gradient(#19456d,#072039)}
+html{font-size:min(1vw,.606vh);background:#031327}body{margin:0;background:#082858 url(art/homebg.jpg) center/cover;height:100vh;color:white;font:4rem Name,sans-serif;text-align:center;overflow:hidden}
+body.match{background-image:url(art/backgroundmaze.jpeg)}
 img{pointer-events:none;object-fit:contain;display:block;max-width:100%;-webkit-user-drag:none}
 button,input{font:inherit;color:inherit;text-shadow:inherit;border:none;padding:0;margin:0;background:none;cursor:pointer}
 button{transition:transform .11s;touch-action:manipulation}button:active{transform:scale(.94)}button:disabled{cursor:default}button:focus-visible{outline:2px solid #fff}
 #app{width:100rem;height:100%;position:relative;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
-h1,h2,h3,p{margin:0}h1,h2,h3,.display,.action{font:6rem/1.1 system-ui,sans-serif;text-shadow:0 .55rem #031340,.4rem 0 #031340,-.4rem 0 #031340,0 -.35rem #031340}
+h1,h2,h3,p{margin:0}h1,h2,h3,.display,.action{font:6rem/1.1 King,sans-serif;text-shadow:0 .55rem #031340,.4rem 0 #031340,-.4rem 0 #031340,0 -.35rem #031340}
 h1,h2,.gold{color:#ffdb40}h3{font-size:4rem}p{line-height:1.3}
 .row,.spread,.stack,.bar,.sides{display:flex;align-items:center;justify-content:center;gap:3rem}.stack{flex-direction:column}.spread,.sides{justify-content:space-between;width:100%}
 .bar{position:absolute;inset:2rem 3rem auto;justify-content:space-between;z-index:3;pointer-events:none}.bar button,.bar input{pointer-events:auto}
@@ -21,23 +21,23 @@ h1,h2,.gold{color:#ffdb40}h3{font-size:4rem}p{line-height:1.3}
 .tiles button{position:relative;width:39rem;height:34rem;filter:drop-shadow(0 .9rem .45rem #0006)}
 .tiles img{width:100%;height:100%;position:absolute;inset:0;object-fit:fill}.tiles button.small{width:34rem;height:29.5rem;justify-self:center}
 .tiles .quickLogo{width:33%;height:49%;left:32%;top:10%;object-fit:contain}.tiles .card{height:98%}
-.tiles .caption{font:4.1rem/1 system-ui;position:absolute;bottom:10%;left:0;right:0;-webkit-text-stroke:.14rem #081952;paint-order:stroke fill;text-shadow:0 .6rem #091855,.45rem 0 #091855,-.45rem 0 #091855,0 -.4rem #091855}
+.tiles .caption{font:4.1rem/1 King;position:absolute;bottom:10%;left:0;right:0;-webkit-text-stroke:.14rem #081952;paint-order:stroke fill;text-shadow:0 .6rem #091855,.45rem 0 #091855,-.45rem 0 #091855,0 -.4rem #091855}
 .foot{position:absolute;bottom:3rem;left:4rem;right:4rem;display:flex;align-items:center;justify-content:space-between}
 .round,.action,.pill{background:linear-gradient(#178bda,#003263 80%);border:.77rem solid #ffb800;box-shadow:inset 0 .5rem .4rem #fffffd80,inset 0 -.65rem #061f40,0 .65rem #995008,0 1rem 1rem #0006;border-radius:4rem}
-.round{width:11rem;height:11rem;border-radius:50%;font:6rem system-ui;display:grid;place-items:center}
+.round{width:11rem;height:11rem;border-radius:50%;font:6rem King;display:grid;place-items:center}
 .action{padding:2.1rem 7rem;font-size:5.3rem;min-width:36rem;line-height:1.05}.action.green{background:linear-gradient(#9ff531,#329800);border-color:#ffd243}
 .foot .action{font-size:4rem}.foot img{width:13rem;height:13rem}.foot .row{gap:0}
 .panel{background:radial-gradient(ellipse at 50% 25%,#0756ac,#072860 64%,#041942);border:.75rem solid #fcb71f;border-radius:4rem;box-shadow:inset 0 0 1rem #378fff,0 .9rem 0 #94551b,0 2rem 5rem #0007;width:90rem;padding:5rem 3rem;animation:appear .2s ease-out}
 .setup{gap:3rem}.setup h2{font-size:5rem}.setup .tabs{gap:1rem;width:100%}.tabs button{flex:1}.tabs img{width:100%}
-.pill{font:3.8rem system-ui;padding:1rem 2.6rem;border-width:.45rem;box-shadow:inset 0 .45rem .4rem #fff4,0 .4rem #063163}
+.pill{font:3.8rem King;padding:1rem 2.6rem;border-width:.45rem;box-shadow:inset 0 .45rem .4rem #fff4,0 .4rem #063163}
 .pill.sel{background:linear-gradient(#ffdf55,#fd8b00);color:#132659;border-color:#ffe799}
 .person{width:100%;display:flex;align-items:center;gap:2rem;border-radius:2rem;padding:1rem 1.8rem;background:linear-gradient(90deg,var(--clr) -100%,#001745 95%);box-shadow:inset 0 0 0 .34rem #6694c7}
 .person .portrait{width:10.3rem;height:10.3rem;flex:none}.person input,.nickname{width:35rem;min-width:0;font-size:4.8rem;background:#011637bb;border-radius:1.5rem;border-bottom:.45rem solid #6a9fda;user-select:text;-webkit-user-select:text;padding:1rem 2rem;cursor:text}
-.person .pin{width:8rem;height:10rem}.person .pin img{height:100%}.person .pill{margin-left:auto;font:3.5rem system-ui;padding:1.3rem;width:17rem}
+.person .pin{width:8rem;height:10rem}.person .pin img{height:100%}.person .pill{margin-left:auto;font:3.5rem Name;padding:1.3rem;width:17rem}
 .help{font-size:3.65rem;color:#bcdcff}.heading{position:absolute;top:4.4rem;left:16rem;right:16rem;font-size:5.5rem}
 #overlay{position:fixed;inset:0;z-index:50;background:#01091cbd;display:grid;place-items:center}#overlay[hidden]{display:none}
 #overlay .panel{padding:6rem 5rem;gap:4rem;max-height:96vh;overflow:auto}#overlay .spread{font-size:5rem}#overlay .icon{width:15rem;height:14rem}
-#overlay input[type=range]{width:40rem;accent-color:#fcbe15}.close{align-self:flex-end;font:6rem/1 system-ui;position:absolute;right:4rem;top:3rem}
+#overlay input[type=range]{width:40rem;accent-color:#fcbe15}.close{align-self:flex-end;font:6rem/1 King;position:absolute;right:4rem;top:3rem}
 .panel{position:relative}.panel p{font-size:4.25rem}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}.choices .portrait{width:16rem;height:16rem}
 .book p{text-align:left}.book strong{color:#ffda58}.trophy{width:26rem}.ranks{width:100%}.ranks img{height:10rem}.ranks .head{flex:1;text-align:left}
 @keyframes appear{from{opacity:0;transform:scale(.97)}}

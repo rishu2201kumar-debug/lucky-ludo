@@ -13,14 +13,14 @@
 .match .bottom .tag{top:115%;bottom:auto}
 .match .dock .pointer{width:10.12rem;height:8.19rem;left:100%;top:23.7%;animation:arrow-left .46s steps(1) infinite}
 .match .dock.right .pointer{right:100%;left:auto;animation-name:arrow-right}
-@keyframes arrow-left{0%{transform:rotate(180deg)}50%{transform:translateX(1.1rem) rotate(180deg);content:url(art/Arrow_010002.svg)}}
-@keyframes arrow-right{0%{transform:none}50%{transform:translateX(-1.1rem);content:url(art/Arrow_010002.svg)}}
+@keyframes arrow-left{0%{transform:rotate(180deg)}50%{transform:translateX(1.1rem) rotate(180deg);content:url(art/Arrow_010002.png)}}
+@keyframes arrow-right{0%{transform:none}50%{transform:translateX(-1.1rem);content:url(art/Arrow_010002.png)}}
 /* Native 48 px base slots and the Unity parent/child token offsets. */
 .match .target{width:7.56rem;height:7.56rem;box-shadow:none;background:var(--clr);border:.23rem solid #161616}
 .match .pawn.pin{transform:translate(-50%,-81.25%)}
 .match .pawn.pin img{filter:none}
 .match .pawn.pin:before{width:59%;height:13%;top:79%;background:#13121c50}
-.match .legal:after{width:89%;height:auto;aspect-ratio:1;top:48%;border:none;box-shadow:none;background:url(art/ping_active.svg) center/contain no-repeat;animation:spin 2.7s linear infinite}
+.match .legal:after{width:89%;height:auto;aspect-ratio:1;top:48%;border:none;box-shadow:none;background:url(art/ping_active.png) center/contain no-repeat;animation:spin 2.7s linear infinite}
 .match .disc.legal:after{top:0;width:100%}
 .match .board{box-shadow:0 .4rem .85rem #061328aa}
 .match .brand{width:34rem}

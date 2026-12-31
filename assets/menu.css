@@ -1,0 +1,35 @@
+.profileline .portrait{width:13rem;height:13rem;border-radius:1.2rem}
+.profileline{top:1.6rem;left:2rem;right:2rem}.profileline .icon{width:14rem}
+.money{display:flex;align-items:center;gap:0;background:linear-gradient(#163567,#214273);box-shadow:inset 0 .5rem .8rem #00142f;border-radius:4rem;width:52rem;height:6.4rem;font:3.9rem Name;text-shadow:.2rem .35rem #061127}
+.money img{height:9rem;width:11rem;margin-left:-3rem}.money span{flex:1}
+.homeStage{width:100%;position:relative;height:134rem}
+.homeTitle{width:55.5rem;position:absolute;top:0;left:22.25rem}
+.homeStage .row{position:absolute;width:100%;left:0;gap:4rem}
+.homeStage .primary{top:42rem}.homeStage .secondary{top:75rem}
+.ludoTile{position:relative;width:34rem;height:28.3rem;filter:drop-shadow(0 0 1.3rem #ffad00aa)}
+.ludoTile .plate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.ludoTile img:not(.plate){position:absolute}
+.ludoTile .ph{width:91%;height:44%;top:13%;left:4.5%}
+.ludoTile .localmode{width:79%;height:49%;left:11%;top:9%}
+.ludoTile .vs{left:34%;top:8%;width:30%;height:49%}
+.ludoTile .ha,.ludoTile .hb{width:26%;top:18%;left:27%;transform:rotate(-12deg)}
+.ludoTile .hb{left:46%;top:17%;transform:rotate(21deg)}
+.earth{position:absolute;display:block;top:13%;left:34%;font:8rem/1 sans-serif}
+.ludoTile strong{position:absolute;width:104%;left:-2%;top:76%;transform:translateY(-50%);font:3.6rem/.98 King;paint-order:stroke fill;-webkit-text-stroke:1.3rem #051542;text-shadow:0 .9rem #041031}
+.primary .ludoTile{width:37rem;height:30rem}
+.primary strong{font-size:4rem;top:75%}
+.homeStage .tools{top:108rem;gap:8rem}
+.tools .icon{width:17rem;height:16rem}.tools .themes{width:40rem;position:relative}
+.tools .themes b{position:absolute;bottom:8%;left:0;width:100%;font:3.2rem King}
+.home .foot{bottom:3rem}
+.helpGame img{margin:auto}
+.helpGame b,.tools .themes b{color:#ffdb3e;text-shadow:.2rem .38rem #041336,-.2rem -.3rem #041336}
+.helpGame b{font-size:3.5rem}
+@media(min-aspect-ratio:1/2){.homeStage{transform:scale(.91)}.home .foot{bottom:1.4rem}.home .foot img{height:10rem}.home .foot .icon{height:10rem}}
+@media(min-aspect-ratio:3/5){.homeStage{transform:scale(.87)}}
+
+.homeStage .earth{width:33%;height:37%;object-fit:cover;left:33.5%;top:12%;filter:drop-shadow(0 .3rem .3rem #002146)}
+.tools .themes b{bottom:12%;font-size:3rem;color:white}
+@media(max-aspect-ratio:1/2){.homeTitle{top:-1rem}.homeStage .primary{top:41rem}.homeStage .secondary{top:73rem}}
+.homeStage .ludoTile strong{-webkit-text-stroke:0;color:#fff;text-shadow:0 -.55rem #04123a,0 .65rem #04123a,.58rem 0 #04123a,-.58rem 0 #04123a,-.43rem -.43rem #04123a,.43rem -.43rem #04123a,-.43rem .43rem #04123a,.43rem .43rem #04123a,0 .94rem .25rem #071134;line-height:1.03}
+.homeStage .earth{clip-path:circle(34% at 50% 49%);width:38%;height:46%;left:31%;top:9%}

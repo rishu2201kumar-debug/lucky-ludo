@@ -1,0 +1,7 @@
+assets/** -text
+res/** -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.wav binary

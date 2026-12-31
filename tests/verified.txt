@@ -1,0 +1,1 @@
+Ludo Offline 1.1, version code 2. Installed over 1.0 on Android 14 in airplane mode. Upgrade, launch, board, dice, zip alignment and APK v2/v3 signatures verified. Installed APK SHA-256 fcdb2e0757f41ccdc6e1da540e90d9a9e7e2a798c9a2145e954c70c602391a58. Gesture and bot tests passed in Chrome.

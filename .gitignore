@@ -6,6 +6,7 @@ private/
 *.jks
 *.keystore
 *.pem
-*.png
+/*.png
 .env
 __pycache__/
+!assets/art/*.png
