@@ -12,9 +12,11 @@ Play a quick round against the computer or pass the phone around for a four-play
 
 [**Download Android APK**](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-1.1.apk) · [**Download browser version**](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-Web.zip) · [Release notes](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest)
 
-### Inside Lucky Ludo
+### Ludo King–style gallery
 
-<img src="docs/home.png" alt="Home screen with Pass and Play, Computer and Quick match" width="23%"> <img src="docs/modes.png" alt="Classic, Team and Quick game modes" width="23%"> <img src="docs/players.png" alt="Four players choosing colors and names" width="23%"> <img src="docs/board.png" alt="Four-player Ludo board with an arrow pointing to the active die" width="23%">
+<img src="docs/reference-home.png" alt="Private build home screen with the Ludo King artwork" width="23%"> <img src="docs/reference-modes.png" alt="Classic, Team and Quick game modes" width="23%"> <img src="docs/reference-players.png" alt="Four players choosing colors and names" width="23%"> <img src="docs/reference-board.png" alt="Four-player Ludo board with an arrow pointing to the active die" width="23%">
+
+<sub>These screens show a private build using Ludo King artwork. The public downloads use [Lucky Ludo’s own graphics](docs/board.png).</sub>
 
 </div>
 
@@ -74,4 +76,3 @@ The engine favors useful moves and excludes opposing winning rolls. Opponents ca
 [Build and test the game](docs/DEVELOPMENT.md) · [Report a bug](https://github.com/rishu2201kumar-debug/lucky-ludo/issues/new) · [MIT license](LICENSE)
 
 Lucky Ludo is an independent game, unaffiliated with Ludo King. The downloadable game uses original SVG graphics and synthesized sound effects. Contributions are welcome. Please include the device, game mode and steps to reproduce any gameplay issue.
-
