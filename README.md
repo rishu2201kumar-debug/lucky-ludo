@@ -76,3 +76,4 @@ The engine favors useful moves and excludes opposing winning rolls. Opponents ca
 [Build and test the game](docs/DEVELOPMENT.md) · [Report a bug](https://github.com/rishu2201kumar-debug/lucky-ludo/issues/new) · [MIT license](LICENSE)
 
 Lucky Ludo is an independent game, unaffiliated with Ludo King. The downloadable game uses original SVG graphics and synthesized sound effects. Contributions are welcome. Please include the device, game mode and steps to reproduce any gameplay issue.
+
