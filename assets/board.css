@@ -1,0 +1,27 @@
+/* Unity 10.7 local table. Board is 10.24 units scaled to .62, and the
+   193 x 104 tray sits at (+/-184, +/-383) under a .9 canvas transform. */
+.match #table{gap:0}
+.match .sides{height:15.6rem;padding:0 7.925rem}
+.match .dock{width:28.95rem;height:15.6rem}
+.match .right .pad{transform:rotate(180deg)}
+.match .dock .marker{width:29%;height:67.3%;top:16.35%;left:7%}
+.match .dock.right .marker{right:7%;left:auto}
+.match .dock .die{width:51%;left:43.6%;top:0}
+.match .dock.right .die{left:5.4%}
+.match .die.rest img{width:100%;height:122%;top:-35%}
+.match .dock .tag{font-size:4.1rem;line-height:5.2rem;bottom:115%;text-shadow:0 .32rem .18rem #000,0 0 .35rem #101621}
+.match .bottom .tag{top:115%;bottom:auto}
+.match .dock .pointer{width:10.12rem;height:8.19rem;left:100%;top:23.7%;animation:arrow-left .46s steps(1) infinite}
+.match .dock.right .pointer{right:100%;left:auto;animation-name:arrow-right}
+@keyframes arrow-left{0%{transform:rotate(180deg)}50%{transform:translateX(1.1rem) rotate(180deg);content:url(art/Arrow_010002.svg)}}
+@keyframes arrow-right{0%{transform:none}50%{transform:translateX(-1.1rem);content:url(art/Arrow_010002.svg)}}
+/* Native 48 px base slots and the Unity parent/child token offsets. */
+.match .target{width:7.56rem;height:7.56rem;box-shadow:none;background:var(--clr);border:.23rem solid #161616}
+.match .pawn.pin{transform:translate(-50%,-81.25%)}
+.match .pawn.pin img{filter:none}
+.match .pawn.pin:before{width:59%;height:13%;top:79%;background:#13121c50}
+.match .legal:after{width:89%;height:auto;aspect-ratio:1;top:48%;border:none;box-shadow:none;background:url(art/ping_active.svg) center/contain no-repeat;animation:spin 2.7s linear infinite}
+.match .disc.legal:after{top:0;width:100%}
+.match .board{box-shadow:0 .4rem .85rem #061328aa}
+.match .brand{width:34rem}
+@media(min-aspect-ratio:3/5){.match .brand{width:26rem}.match .dock .tag{font-size:3.75rem;bottom:108%}.match .bottom .tag{top:108%;bottom:auto}}

@@ -1,0 +1,11 @@
+build/
+private/
+*.apk
+*.exe
+*.idsig
+*.jks
+*.keystore
+*.pem
+*.png
+.env
+__pycache__/

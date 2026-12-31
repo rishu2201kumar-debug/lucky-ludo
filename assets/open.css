@@ -1,0 +1,8 @@
+body{background:radial-gradient(ellipse at 50% 20%,#194769,#07182f);font-weight:600}
+.openMenu{width:85rem;gap:4rem}.openMenu h1{font-size:12rem}.openMenu .action{width:66rem}
+.openMenu img{width:13rem}.openMenu p{max-width:72rem}.openMenu .help{font-size:3.5rem}
+.match .die.rest img{top:0;height:100%}.chooseBand,.chooseCount,.chooseSeat input{background-size:cover}
+.match .dock .die.rest img{height:100%;top:0}
+.choose .chooseSeat input{background:#fff6e3;border-radius:2rem}
+.choose .chooseBand{background:#132c47;border-block:1px solid #4483a6}
+.choose .chooseCount{background:#153e5e;border-radius:3rem}
