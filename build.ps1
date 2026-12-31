@@ -1,4 +1,4 @@
-param([string]$Tools="$env:ANDROID_HOME\build-tools\35.0.0",[string]$Jar="$env:ANDROID_HOME\platforms\android-35\android.jar",[string]$Keys="$PSScriptRoot\..\private")
+param([string]$Tools="$env:ANDROID_HOME\build-tools\35.0.0",[string]$Jar="$env:ANDROID_HOME\platforms\android-35\android.jar",[string]$Keys="$PSScriptRoot\private")
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $env:Path="$env:JAVA_HOME\bin;$Tools;$env:Path"
@@ -19,7 +19,7 @@ d8.bat --min-api 26 --lib "$Jar" --output build\dex build\game.jar
 Assert-ExitCode
 aapt2 compile --dir res -o build\res.zip
 Assert-ExitCode
-aapt2 link -I "$Jar" -o build\app.zip --manifest AndroidManifest.xml --version-code 2 --version-name '1.1'  build\res.zip
+aapt2 link -I "$Jar" -o build\app.zip --manifest AndroidManifest.xml --version-code 3 --version-name '1.1.1' build\res.zip
 Assert-ExitCode
 jar uf build\app.zip -C build\dex classes.dex -C . assets
 Assert-ExitCode

@@ -13,17 +13,17 @@
     "Team": 2000
   },
   "late": 1667,
-  "rolls": 2903707,
-  "highestAssisted": 206,
+  "rolls": 2905051,
+  "highestAssisted": 231,
   "three": 0,
   "four": 0,
-  "enemyCapturesOfLucky": 35152,
+  "enemyCapturesOfLucky": 35020,
   "fairCounts": [
-    9769,
-    10163,
-    9973,
-    10045,
-    10001,
-    10049
+    9941,
+    10080,
+    9863,
+    10084,
+    9944,
+    10088
   ]
 }

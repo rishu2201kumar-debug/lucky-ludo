@@ -28,6 +28,21 @@ for(let first=0;first<4;first++){
 let solo=R.create({...cfg,seats:[0,2],bot:[false,false,true,false]});
 for(let j=0;j<15;j++)for(let c of [1,2,3])assert(!R.select(solo,c));
 assert.equal(solo.lucky,-1);
+// After a pass, the player can still finish the gesture unless the
+// opponent's already-visible roll is going to end the match.
+for(const face of [1,2]){
+ const g=R.create({...cfg,seats:[0,2],bot:[false,false,true,false]});
+ g.p[2]=[56,56,56,55];
+ for(let n=0;n<4;n++)assert(!R.select(g,0,n===0));
+ R.roll(g,3);R.apply(g);
+ assert.equal(g.turn,2);
+ const options=R.roll(g,face);
+ assert.equal(R.select(g,0),face===2);
+ assert.equal(g.lucky,face===2?0:-1);
+ assert.equal(g.pending,face);
+ R.apply(g,options[0]?.t);
+ assert.equal(g.winner,face===1?2:-1);
+}
 let gg=R.create(cfg);gg.p[0]=[2,-1,-1,-1];gg.p[1][0]=45;gg.lucky=0;
 assert.equal(R.decide(gg,()=>.04),6);assert.equal(R.decide(gg,()=>.08),6);let samples=[.9,.01];assert.equal(R.decide(gg,()=>samples.shift()??.5),4);R.roll(gg,4);R.apply(gg,0);assert.equal(gg.p[1][0],-1);assert.equal(gg.turn,0);
 for(let i=0;i<2;i++){R.roll(gg,6);assert(!gg.penalty);R.apply(gg,0)} for(let i=0;i<100;i++)assert.notEqual(R.decide(gg,rnd),6);

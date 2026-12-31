@@ -2,13 +2,18 @@
 
 ## Run locally
 
-From the repository root, open `assets/index.html` or start a local web server with Python 3.
+To play directly, open `index.html` in the extracted browser ZIP or `assets/index.html` in the source checkout. If the browser blocks local files, open a terminal in the folder shown below and start a local server with Python 3.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local game](http://127.0.0.1:8000/assets/). Press Ctrl+C in the terminal to stop the server.
+| Download | Run the command in | Open in your browser |
+| --- | --- | --- |
+| Browser ZIP | Extracted folder containing `index.html` | [http://127.0.0.1:8000/](http://127.0.0.1:8000/) |
+| Source code | Repository root containing `assets/` | [http://127.0.0.1:8000/assets/](http://127.0.0.1:8000/assets/) |
+
+Press Ctrl+C in the terminal to stop the server.
 
 ## Source map
 
@@ -28,7 +33,7 @@ Install JDK 17, Android SDK Platform 35 and Android SDK Build Tools 35.0.0. Set 
 ./build.ps1
 ```
 
-The output is `build/Ludo-Offline.apk`. The application ID is `local.table.ludo`. A first build creates a signing key and password in a private sibling folder. Keep both private and back them up. Android requires the original signing key to install updates over an existing app. A local build uses a different key from the published release.
+The output is `build/Ludo-Offline.apk`. The application ID is `local.table.ludo`. A first build creates a signing key and password in the checkout's ignored `private/` folder. Keep both private and back them up. Pass `-Keys` with an existing key folder to reuse your own signing key. Android requires a matching signing key for in-place updates. A new local key produces a build that cannot update the published app.
 
 For the optional Windows launcher, run `./build-windows.ps1` on Windows with .NET Framework installed. Keep the executable beside the assets directory. It opens the game with Edge or Chrome.
 

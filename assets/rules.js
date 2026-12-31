@@ -1,5 +1,5 @@
-/* Offline adaptation of PieceManager, TurnManager, WinManager and DiceEngine
- * from Diwas Khatri's LudoKing-Controller (MIT, see LICENSE.txt).
+/* Lucky Ludo by Rishu Kumar. Adapted game logic is covered by the
+ * upstream MIT notice in LICENSE.txt.
  * Absolute track indices are zero based, red starts at 0. The shared path
  * has 51 playable cells per colour; the six home steps end at 56. */
 const Rules = (() => {
@@ -31,6 +31,9 @@ const Rules = (() => {
       if(g.owner!==c){g.owner=c;g.taps=0}
     }
     if(g.owner!==c)return false;
+    // A winning roll already shown by an opposing bot is final, even
+    // while the last token is still moving. Other passes stay tappable.
+    if(g.pending && g.bot[g.turn] && !same(g,c,g.turn) && available(g).some(m=>m.win))return false;
     if(++g.taps!==5)return false;
     g.lucky=c;
     return true;

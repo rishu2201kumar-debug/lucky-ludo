@@ -1,1 +1,17 @@
-Ludo Offline 1.1, version code 2. Installed over 1.0 on Android 14 in airplane mode. Upgrade, launch, board, dice, zip alignment and APK v2/v3 signatures verified. Installed APK SHA-256 fcdb2e0757f41ccdc6e1da540e90d9a9e7e2a798c9a2145e954c70c602391a58. Gesture and bot tests passed in Chrome.
+Ludo Offline 1.1.1 (local.table.ludo, version code 3)
+APK SHA-256  a97b3a722b7c0b2f03135cc8d1c8cf9dd487474b4c8189c68a9c8d7c48343ef7
+
+Android 14 emulator in airplane mode
+  APK v2 and v3 signatures and ZIP alignment passed.
+  An in-place update preserved a saved match, board position and turn.
+
+Chrome with touch input
+  Direct browser ZIP files, the ZIP served at / and source served at /assets/ passed.
+  Five taps generated one roll. Delayed taps, first-player lock, resume, capture,
+  replay and a complete Quick game against the computer passed.
+
+Game rules
+  Activation cannot override an opposing bot's revealed winning roll.
+  The selected side won 10,000 simulated matches and 1,500 additional Classic games.
+  These samples describe the tested scenarios and do not prove every possible outcome.
+  See results.json, balance.json and docs/DEVELOPMENT.md for details.
