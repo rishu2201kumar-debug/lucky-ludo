@@ -1,31 +1,70 @@
+<div align="center">
+
 # Lucky Ludo
 
-An offline Ludo game for two to four players on a shared screen. Play against friends, computer opponents, or a mix of both. Choose Classic, Quick or Team mode. Saves and player names stay on the device.
+**One screen · 2–4 players · No internet required**
 
-**House rule — agree before playing.** The first human to tap their own die five times in succession activates Lucky Mode for the rest of the match. There is no timer or on-screen indicator. The first tap rolls the die. Taps can continue after the result, until someone else rolls or you select a piece. The first completed sequence wins the lock. A new game resets it.
+Play a quick round against the computer or pass the phone around for a four-player match.
 
-Lucky Mode biases the dice. Opponents can capture the selected player's pieces and take the lead, but the engine excludes rival winning rolls. This is a party-game variant, unsuitable for ranked play or wagers. Before activation the die uses the browser's random number generator.
+[**Download Android APK**](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-1.1.apk) · [**Download browser version**](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-Web.zip) · [Release notes](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest)
 
-## Play
+<img src="docs/home.png" alt="Home screen with Pass and Play, Computer and Quick match" width="23%"> <img src="docs/modes.png" alt="Classic, Team and Quick game modes" width="23%"> <img src="docs/players.png" alt="Four players choosing colors and names" width="23%"> <img src="docs/board.png" alt="Four-player Ludo board with an arrow pointing to the active die" width="23%">
 
-Open [assets/index.html](assets/index.html) in a recent browser. Alternatively, run `python -m http.server 8000 --bind 127.0.0.1` in this folder and open [localhost](http://127.0.0.1:8000/assets/).
+</div>
 
-Roll a six to release a piece. Stars and starting squares are safe. You need an exact roll to finish. Classic requires four pieces home. Quick starts with one piece out and ends at the first finish. Opposite colors play together in Team mode and need eight finishes.
+> [!IMPORTANT]
+> **Agree on the five-tap rule before playing.** The first player to activate Lucky Mode gets a winning advantage for the rest of the match. The game does not display an indicator. For ordinary play, tap the die just once per roll.
 
-## Build
+## Start playing
 
-The web version runs directly from the repository. To regenerate the original SVG assets, run `python generate_art.py` with Python 3.10 or newer.
+| Device | What to do |
+| --- | --- |
+| Android 8 or newer | [Download the APK](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-1.1.apk), open it and choose **Install**. Launch **Lucky Ludo**. |
+| Windows, macOS or Linux | [Download the browser ZIP](https://github.com/rishu2201kumar-debug/lucky-ludo/releases/latest/download/Lucky-Ludo-Web.zip), extract it, and open **index.html** in Chrome or Edge. Keep the other files alongside it. |
 
-For Android, install JDK 17, Android SDK platform 35 and Build Tools 35.0.0. Set JAVA_HOME and ANDROID_HOME, then run `./build.ps1` in Windows PowerShell. The script creates build/Ludo-Offline.apk and a local signing key in a private sibling folder. Keep that key and its password private. The Android package is org.luckyludo.offline and requests no network access.
+No account, server or second phone is needed. The Android app requests no network permission.
 
-The optional Windows launcher uses Edge or Chrome. Build it with `./build-windows.ps1` and keep the assets folder next to the executable.
+### Your first match
 
-## Tests
+1. Choose **Pass & Play** for friends sharing one device or **Computer** to play against bots.
+2. Select a mode and a token style. Pins and discs follow the same rules. Tap **Next**.
+3. Choose the player count. Tap a token to change color, a name to edit it, or the **AI** button to switch an opponent between human and computer.
+4. Tap **Play**. The yellow arrow points to the active die. Roll once and choose a highlighted token. If every legal move starts from the same square, the game moves a token automatically.
 
-- `node tests/run.cjs` runs rule checks and 10,000 simulated matches using Node 24.
-- `node tests/balance.cjs` measures sixes, captures, streaks, leads and finishing margins.
-- For UI tests, install Chrome and the Python Playwright package, then run `python tests/gesture.py` and `python tests/game.py`.
+| Mode | Players | How to win |
+| --- | --- | --- |
+| **Quick** | 2–4 | One token starts on the track. Get any one token home first. |
+| **Classic** | 2–4 | Bring all four of your tokens home. |
+| **Team** | 4 | Opposite colors are partners. Finish all eight tokens together. |
 
-## License and credits
+## How to play
 
-[MIT](LICENSE). The game engine adapts concepts and logic from [Diwas Khatri's LudoKing-Controller](https://github.com/DiwasKhatri07/LudoKing-Controller/tree/5bd9e3ec75d8705e667898db1d29e22ddd403d1a). This independent edition uses original vector graphics and synthesized sound effects. It includes no commercial game packages or soundtrack.
+- **Leave the base.** Roll a six to bring a token onto your starting square. You can also move a token already on the track.
+- **Capture a rival.** Land on an opponent’s token to send it back to base. Stars and colored starting squares are safe. Partners can share squares.
+- **Roll again.** Earn another turn by rolling a six, capturing a rival or finishing a token. If the three-sixes penalty is enabled, the third consecutive six ends an ordinary turn.
+- **Finish exactly.** If your token is three spaces from home, it needs a three. A four would overshoot.
+- **Save and return.** Open the board menu and choose **Save & Exit**. Select **Resume** on the same device. Starting a new match replaces the saved match after confirmation.
+
+## How Lucky Mode works
+
+Start on your turn and tap your own die **five times in succession**. The first tap rolls the die. Keep tapping the same spot even after the animation stops. There is no countdown. Finish before another human rolls or you manually select a token.
+
+The first player to complete the sequence keeps the advantage. Other players cannot take it away. Saving preserves it, while **Replay** and a new match reset it.
+
+The engine favors useful moves and excludes opposing winning rolls. Opponents can still roll sixes, capture the selected player and take the lead. In Team mode, only the selected player receives special rolls, and both partners share the victory. This variant is intended for casual play by agreement.
+
+## Common questions
+
+**Can I play online?** All players share one screen. Computer players take their turns automatically.
+
+**Why can’t I move?** You may need a six to leave base or an exact roll to finish. If no move is legal, the turn passes automatically.
+
+**Where is my saved game?** The app and browser keep separate local saves. Clearing app data or browser storage can erase progress.
+
+**Does the browser version need installation?** No. Extract the entire ZIP before opening the web page. If your browser restricts local files, see the [local server instructions](docs/DEVELOPMENT.md).
+
+## Project
+
+[Build and test the game](docs/DEVELOPMENT.md) · [Report a bug](https://github.com/rishu2201kumar-debug/lucky-ludo/issues/new) · [MIT license](LICENSE)
+
+The public edition uses original SVG graphics and synthesized sound effects. Contributions are welcome. Please include the device, game mode and steps to reproduce any gameplay issue.
